@@ -28,7 +28,7 @@ If you prefer to download without Git, choose **Code → Download ZIP** on GitHu
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python file-f7w.py --help
+python -m media_downloader --help
 ```
 
 Playwright is used in Chrome mode. Safari mode uses the copy of Safari already installed on your Mac. For Instagram, install Apple Command Line Tools if `xcode-select -p` reports that they're missing:
@@ -49,7 +49,7 @@ ffmpeg -version
 To open this section in Safari and see the steps in Terminal, run:
 
 ```bash
-python file-f7w.py --setup safari
+python -m media_downloader --setup safari
 ```
 
 1. Choose **Safari → Settings → Advanced** and enable **Show features for web developers**.
@@ -58,7 +58,7 @@ python file-f7w.py --setup safari
 4. Replace the example URL below with the one you copied.
 
 ```bash
-python file-f7w.py "https://www.instagram.com/YOUR_PROFILE/" "./instagram-images" --browser safari
+python -m media_downloader "https://www.instagram.com/YOUR_PROFILE/" "./instagram-images" --browser safari
 ```
 
 For profiles, the script opens a temporary tab to visit individual posts and check carousel slides. Apple Vision filters Instagram **photos** to those where it estimates one person. The detector can make mistakes and does not identify who the person is. Instagram videos skip that filter.
@@ -68,7 +68,7 @@ For profiles, the script opens a temporary tab to visit individual posts and che
 On a Mac, this command opens Chrome directly to its remote debugging page. It also prints the address and instructions in Terminal.
 
 ```bash
-python file-f7w.py --setup chrome
+python -m media_downloader --setup chrome
 ```
 
 1. Open the Pinterest page you may download in Chrome. Keep just one tab with that exact URL open.
@@ -76,7 +76,7 @@ python file-f7w.py --setup chrome
 3. Copy the Pinterest page's exact HTTPS URL. Replace the example below with your URL.
 
 ```bash
-python file-f7w.py "https://www.pinterest.com/YOUR_BOARD/" "./pinterest-images" --browser chrome
+python -m media_downloader "https://www.pinterest.com/YOUR_BOARD/" "./pinterest-images" --browser chrome
 ```
 
 The Pinterest mode saves eligible photos and videos without the Apple Vision filter. Disable remote debugging when you're done if you only enabled it for this run. For Instagram in Chrome, follow the same Chrome connection setup and pass the Instagram URL with `--browser chrome`. The Instagram photo filter still requires macOS and Apple Command Line Tools.
@@ -86,7 +86,7 @@ The Pinterest mode saves eligible photos and videos without the Apple Vision fil
 To save up to **25 new files**:
 
 ```bash
-python file-f7w.py "https://www.instagram.com/YOUR_PROFILE/" "./instagram-images" 25
+python -m media_downloader "https://www.instagram.com/YOUR_PROFILE/" "./instagram-images" 25
 ```
 
 Photos and videos both count toward the limit. Omit the number to scan until the feed stops loading. Use `--idle-seconds 90` if a feed needs longer to load.
@@ -103,7 +103,7 @@ A scan can miss media the browser fails to load. Different filenames can still r
 Use `--recheck` to revisit known posts and scan the profile links from the top. The script keeps existing files with recognized media headers and tries to fetch missing files when the browser exposes them.
 
 ```bash
-python file-f7w.py "https://www.instagram.com/YOUR_PROFILE/" "./instagram-images" --browser safari --recheck --idle-seconds 120
+python -m media_downloader "https://www.instagram.com/YOUR_PROFILE/" "./instagram-images" --browser safari --recheck --idle-seconds 120
 ```
 
 Use `--recheck` once to start the audit. If interrupted, repeat the same command without `--recheck` to continue the audit checkpoint. The photo filter still applies, and posts that fail stay pending.
@@ -115,7 +115,7 @@ Use `--recheck` once to start the audit. If interrupted, repeat the same command
 Keep the matching profile tab open and signed in, and grant any Safari automation prompts on a foreground run first. Then, from the project folder:
 
 ```bash
-nohup /usr/bin/caffeinate -i .venv/bin/python -u file-f7w.py \
+nohup /usr/bin/caffeinate -i .venv/bin/python -u -m media_downloader \
   "https://www.instagram.com/YOUR_PROFILE/" "./instagram-images" --browser safari \
   --idle-seconds 120 >> download.log 2>&1 &
 ```
@@ -130,7 +130,10 @@ If you omit the output folder, the script uses `instagram-images` or `pinterest-
 
 | File | Purpose |
 | --- | --- |
-| [file-f7w.py](file-f7w.py) | Command-line entry point for browser setup, media discovery, downloads and progress tracking |
+| [media_downloader/cli.py](media_downloader/cli.py) | Browser setup, media discovery, downloads and progress tracking |
+| [media_downloader/__main__.py](media_downloader/__main__.py) | Entry point for `python -m media_downloader` |
+| [file-f7w.py](file-f7w.py) | Keeps existing commands working from a full checkout |
+| [tests/](tests/) | Offline command-line tests |
 | [requirements.txt](requirements.txt) | Python dependencies installed inside the virtual environment |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Local checks and instructions for submitting changes |
 

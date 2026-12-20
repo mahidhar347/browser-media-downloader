@@ -13,8 +13,8 @@
 3. Make your change and run:
 
    ```bash
-   python -m py_compile file-f7w.py
-   python file-f7w.py --help
+   python -m unittest discover -s tests
+   python -m media_downloader --help
    ```
 
 4. If testing browser behavior, use a page and media you have permission to use. Report the OS, Python version, browser and mode, the expected result, and the actual result.
