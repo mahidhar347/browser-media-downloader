@@ -2,6 +2,8 @@
 
 A Python script that saves accessible photos and videos from an open Instagram or Pinterest tab. It scrolls through the page, saves the media it finds, and skips filenames already in the output folder. Use it for media you own or have permission to download, and follow the site's rules.
 
+[Installation](#installation) · [Instagram in Safari](#instagram-in-safari) · [Pinterest in Chrome](#pinterest-in-chrome) · [Limits and restarting](#limits-and-restarting) · [Project files](#project-files) · [Contributing](#contributing)
+
 ## Prerequisites
 
 | Feature | Requirements |
@@ -106,7 +108,9 @@ python file-f7w.py "https://www.instagram.com/YOUR_PROFILE/" "./instagram-images
 
 Use `--recheck` once to start the audit. If interrupted, repeat the same command without `--recheck` to continue the audit checkpoint. The photo filter still applies, and posts that fail stay pending.
 
-### Run in the background on macOS
+<details>
+<summary>Run in the background on macOS</summary>
+
 
 Keep the matching profile tab open and signed in, and grant any Safari automation prompts on a foreground run first. Then, from the project folder:
 
@@ -118,7 +122,17 @@ nohup /usr/bin/caffeinate -i .venv/bin/python -u file-f7w.py \
 
 Run `tail -f download.log` to watch progress. Safari can stay behind other apps. If Instagram stalls, the script can reload the open profile up to twice per run and retry a stalled post once. It retains the saved queue and files. The browser and your Mac still need to be running and signed in. If the browser closes, the Mac restarts, or Instagram asks you to sign in again, reopen the profile and repeat the command with the same output folder.
 
+</details>
+
 If you omit the output folder, the script uses `instagram-images` or `pinterest-images` under your current Terminal directory. In a new Terminal window, go back to the project folder and run `source .venv/bin/activate` before using the examples.
+
+## Project files
+
+| File | Purpose |
+| --- | --- |
+| [file-f7w.py](file-f7w.py) | Command-line entry point for browser setup, media discovery, downloads and progress tracking |
+| [requirements.txt](requirements.txt) | Python dependencies installed inside the virtual environment |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Local checks and instructions for submitting changes |
 
 ## Contributing
 
